@@ -1,6 +1,6 @@
 {
   "name": "pi-reset",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Pi extension providing /reset and agent-callable reset and quit tools",
   "type": "module",
   "license": "MIT",
