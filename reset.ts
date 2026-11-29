@@ -19,6 +19,7 @@
  * `pi`/`ctx` objects are stale after replacement and must not be used
  * inside `withSession` (see pi docs: session replacement footguns).
  */
+import { Type } from "typebox";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 const RESTORE_TYPE = "reset-restore";
@@ -175,7 +176,7 @@ export default function resetExtension(pi: ExtensionAPI) {
 			"starting a fresh session. Use when " +
 			"a coordinator session asks you to reset, or before switching to an " +
 			"unrelated task. Do not schedule further work in this session.",
-		parameters: {},
+		parameters: Type.Object({}),
 		async execute(_toolCallId, _params, _signal, _onUpdate, ctx) {
 			if (ctx.mode === "print") {
 				return {

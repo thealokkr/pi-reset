@@ -5,6 +5,7 @@
  * session. Shutdown is deferred until the agent is idle, allowing this tool
  * result and the final response to complete before Pi exits.
  */
+import { Type } from "typebox";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 /** Registers the `quit` tool; Pi already provides the `/quit` slash command. */
@@ -17,7 +18,7 @@ export default function quitExtension(pi: ExtensionAPI) {
 			"twin of /quit). Use only when a coordinator asks you to finish and " +
 			"exit (for example, after marking your feature `passing`). Do not " +
 			"schedule further work after calling it.",
-		parameters: {},
+		parameters: Type.Object({}),
 		async execute(_toolCallId, _params, _signal, _onUpdate, ctx) {
 			ctx.shutdown();
 			return {
